@@ -230,6 +230,28 @@ const preferences = new DynamicPreferenceScrollView<{ enabled: boolean }>({
 - [`SplitViewController`](./controller/splitview-controller.ts)：主页面与侧栏。
 - [`PresentedPageController`](./controller/presented-page-controller.ts)：带生命周期的模态控制器。
 
+## 文件追加写入
+
+```ts
+import { appendText, appendData, FileWriter } from "jsbox-cview";
+
+const saved = appendText("assets/log.txt", "启动\n");
+const copied = appendData("assets/log.bin", $data({ byteArray: [0, 255] }));
+
+const writer = new FileWriter("assets/log.txt");
+try {
+  for (const line of ["第一行", "第二行"]) {
+    if (!writer.write(line + "\n")) throw new Error("写入失败");
+  }
+} finally {
+  writer.close();
+}
+```
+
+使用 iOS 13.0 及以上的 `NSFileHandle` 同步追加到本地文件。父目录须已存在，缺失的文件会自动创建。
+文本使用 UTF-8，换行符由调用方提供。单次追加返回是否成功，关闭失败时数据可能已经写入。
+`FileWriter` 打开失败会抛出异常，`write` 和 `close` 返回布尔值。定位和写入分两步执行，请串行写入同一文件。
+
 ## 从 1.x 升级
 
 2.0 调整了 `Base`、动态尺寸网格、分区网格和导航栏 API，并移除了 `DualRing`、`Wedges` 和旧的 Spinner

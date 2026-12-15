@@ -36,6 +36,7 @@ export * from "./controller/splitview-controller";
 export * from "./controller/tabbar-controller";
 export * from "./utils/colors";
 export * from "./utils/cvid";
+export * from "./utils/file-writer";
 export * from "./utils/l10n";
 export * from "./utils/path";
 export * from "./utils/rect";
